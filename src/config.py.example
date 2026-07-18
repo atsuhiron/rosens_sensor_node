@@ -1,0 +1,16 @@
+# Copy this file to config.py, fill in your values, and copy it to the device.
+# config.py is gitignored so credentials never end up in the repository.
+
+WIFI_SSID = "your-ssid"
+WIFI_PASSWORD = "your-password"
+
+# Endpoint that receives the measurement JSON via POST
+SERVER_URL = "http://192.168.1.10:8000/register"
+
+SENSOR_ID = "pico-01"
+SEND_INTERVAL_S = 60
+
+I2C_ID = 0
+I2C_SDA_PIN = 4
+I2C_SCL_PIN = 5
+BME680_ADDRESS = 0x76  # Pimoroni breakout default; some boards use 0x77
