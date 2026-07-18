@@ -35,7 +35,8 @@ I2C アドレスはデフォルト `0x76`(Pimoroni breakout)。基板によっ�
 
    `src/config.py` を編集して Wi-Fi の SSID/パスワード、サーバ URL などを設定する
    (`config.py` は gitignore 済みなのでリポジトリには入らない)。
-3. デバイスへ転送(`pip install mpremote` が必要):
+3. デバイスへ転送([uv](https://docs.astral.sh/uv/) が必要。
+   `mpremote` は自動で取得される):
 
    ```
    deploy.bat
@@ -44,11 +45,11 @@ I2C アドレスはデフォルト `0x76`(Pimoroni breakout)。基板によっ�
    または手動で:
 
    ```
-   mpremote cp src/bme680.py src/wifi.py src/main.py src/config.py :
+   uv run mpremote cp src/bme680.py src/wifi.py src/main.py src/config.py :
    ```
 
-4. リセット(または `mpremote reset`)すると `main.py` が自動起動する。
-   ログを見るには `mpremote repl`。
+4. リセット(または `uv run mpremote reset`)すると `main.py` が自動起動する。
+   ログを見るには `uv run mpremote repl`。
 
 ## 送信データ
 
@@ -96,6 +97,5 @@ HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
 ドライバの補償計算・キャリブレーションのパースは CPython 上でテストできる:
 
 ```
-pip install pytest
-python -m pytest tests/
+uv run pytest tests/
 ```

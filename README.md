@@ -38,7 +38,8 @@ Pins and address can be changed in `config.py`.
 
    Edit `src/config.py` with your Wi-Fi SSID/password, server URL, etc.
    (`config.py` is gitignored, so it never ends up in the repository.)
-3. Copy the files to the device (requires `pip install mpremote`):
+3. Copy the files to the device (requires [uv](https://docs.astral.sh/uv/);
+   it fetches `mpremote` automatically):
 
    ```
    deploy.bat
@@ -47,11 +48,11 @@ Pins and address can be changed in `config.py`.
    or manually:
 
    ```
-   mpremote cp src/bme680.py src/wifi.py src/main.py src/config.py :
+   uv run mpremote cp src/bme680.py src/wifi.py src/main.py src/config.py :
    ```
 
-4. After a reset (or `mpremote reset`), `main.py` starts automatically.
-   Use `mpremote repl` to watch the logs.
+4. After a reset (or `uv run mpremote reset`), `main.py` starts automatically.
+   Use `uv run mpremote repl` to watch the logs.
 
 ## Payload
 
@@ -101,6 +102,5 @@ The driver's compensation math and calibration parsing can be tested on
 CPython:
 
 ```
-pip install pytest
-python -m pytest tests/
+uv run pytest tests/
 ```

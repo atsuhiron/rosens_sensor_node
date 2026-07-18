@@ -25,13 +25,13 @@ deepsleep は使わず、通常ループ + Wi-Fi 自動再接続 + 連続 10 回
 ## コマンド
 
 ```
-python -m pytest tests/    # ユニットテスト(要 pip install pytest)
-deploy.bat                 # デバイスへ転送(要 pip install mpremote、src/config.py)
-mpremote repl              # デバイスのログ確認
+uv run pytest tests/       # ユニットテスト
+deploy.bat                 # デバイスへ転送(要 src/config.py)
+uv run mpremote repl       # デバイスのログ確認
 ```
 
-この環境の Python は pyenv-win 管理。バージョン未設定のため
-`PYENV_VERSION=3.12.2` を付けて実行する(pytest は 3.12.2 にインストール済み)。
+開発ツール(pytest / mpremote)は uv 管理(`pyproject.toml` の dev グループ)。
+`uv run` 経由で実行すれば環境構築は自動。Python は `.python-version` の 3.13.2。
 
 ## 規約・注意点
 

@@ -1,0 +1,14 @@
+[project]
+name = "rosens-sensor-node"
+version = "0.1.0"
+description = "MicroPython BME680 sensor node for Raspberry Pi Pico 2 W (host-side tooling)"
+requires-python = ">=3.13"
+
+[dependency-groups]
+dev = [
+    "mpremote>=1.28.0",
+    "pytest>=9.1.1",
+]
+
+# The runtime code in src/ targets MicroPython on the device and is not a
+# host-side package; this project only manages development tooling.
