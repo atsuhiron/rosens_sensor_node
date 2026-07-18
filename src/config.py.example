@@ -13,4 +13,4 @@ SEND_INTERVAL_S = 60
 I2C_ID = 0
 I2C_SDA_PIN = 4
 I2C_SCL_PIN = 5
-BME680_ADDRESS = 0x76  # Pimoroni breakout default; some boards use 0x77
+BME680_ADDRESS = 0x77  # Pimoroni breakout default; some boards use 0x77
