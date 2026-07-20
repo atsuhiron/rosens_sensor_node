@@ -40,7 +40,7 @@ uv run mpremote repl       # デバイスのログ確認
 - ペイロードのキーは `sensor_id`(旧 `device_id` からリネーム済み)。
   設定側は `SENSOR_ID`
 - ペイロードは `sensor_id` / `temperature` / `humidity` / `pressure` /
-  `uptime_s`(int)の 5 キー(サーバの `/register` API に POST)。
+  `uptime_s`(int)の 5 キー(サーバの `/register/environment` API に POST)。
   タイムスタンプは含めない。Pico の RTC は電源断で消えるため
   サーバ側で受信時刻を付与する想定(`uptime_s` は参考情報)
 - `src/` のコードは MicroPython 対象。CPython 専用の構文・ライブラリを

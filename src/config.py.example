@@ -5,7 +5,7 @@ WIFI_SSID = "your-ssid"
 WIFI_PASSWORD = "your-password"
 
 # Endpoint that receives the measurement JSON via POST
-SERVER_URL = "http://192.168.1.10:8000/register"
+SERVER_URL = "http://192.168.1.10:8000/register/environment"
 
 SENSOR_ID = "pico-01"
 SEND_INTERVAL_S = 60
